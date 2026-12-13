@@ -1,0 +1,272 @@
+% \documentclass[lineno,twocolumn,endfloat,biblatex]{biophys-new}
+\documentclass{biophys-new}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage[colorlinks,allcolors=cyan!70!black]{hyperref}
+
+% Uncomment if using biblatex
+% \addbibresource{sample.bib}
+\graphicspath{{figures}}
+
+\title{Development and Benchmarking of Open Force Field 3.0.0 Rosemary, a Self-consistent Force Field for Proteins and Drug-like Small Molecules}
+\runningtitle{Development and Benchmarking of Open Force Field 3.0.0 Rosemary} %% For page header
+
+\author[1,*]{First author}
+\author[2]{Second author}
+\runningauthor{Author1 and Author2} %% For page header
+
+\affil[1]{Institution A, Address A}
+\affil[2]{Institution B, Address B}
+
+\corrauthor[*]{abx@xyz.edu}
+
+% \papertype{Letters}
+\papertype{Article}
+% \papertype{Computational Tools}
+
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{abstract}
+Each manuscript must be accompanied by an informative abstract of no more than 300 words. Abstracts should describe the substance of the manuscript in language non-specialists can understand, and must make clear the biological significance of the research. Reference citations are not allowed in the Abstract of a manuscript. Computational Tools and Letters articles are limited to five pages in length.
+\end{abstract}
+
+\begin{sigstatement}
+Each manuscript must also have a statement of significance or no more than 120 words. Each manuscript must also have a statement of significance or no more than 120 words. Each manuscript must also have a statement of significance or no more than 120 words.
+\end{sigstatement}
+\end{frontmatter}
+
+\section*{TODO}
+
+\begin{itemize}
+\item Author list and affiliations
+\item Write abstract and statement of significance
+\item Add panel labels to figures (A, B, C, etc.)
+\item Placeholder figure for small molecule liquid property benchmarks
+\item Placeholder figure for disordered proteins
+\item Remake RBFE figure (currently Fig. 5)
+\item Make tables for list of benchmark systems (Table 1) and ForceBalance objective function values for QM fit (Table 2)
+\item Decide on and draft supplemental figures
+	\begin{itemize}
+	\item AshGC vs RESP charges
+	\item TorsionDrive projections onto phi and psi
+	\item Amber ff14sbonlysc performance on QM datasets
+	\item Other water models for (AAQAA)$_3$ and GB3
+	\item Other water models for peptides
+	\item Other Karplus parameters and other Amber charges for peptides
+	\item Other water models for folded proteins
+	\item Specific model performance on QM validation
+	\item Specific model performance on folded proteins
+	\item Other water models for RBFEs
+	\item ff14SB protein / Rosemary-3.0.0 ligand for RBFEs
+	\end{itemize}
+\end{itemize}
+
+\section*{Introduction}
+
+\begin{itemize}
+\item Role of covalent protein modifications in biology and drug discovery
+\item Usefulness of molecular simulations in generating hypotheses for understanding biology and designing drugs
+\item Role of classical, physics-based force fields in the age of AI and MLPs
+	\begin{itemize}
+	\item ML methods rely on extensive training data
+	\item Physics-based methods exhibit higher transferability outside of the training distribution than MLPs
+	\item Lack of training data for covalently-modified amino acids
+	\item Classical force fields still faster and cheaper to evaluate than MLPs
+	\end{itemize}
+\item Gap in field for parametrizing non-canonical amino acids with atomistic force fields
+	\begin{itemize}
+	\item Need to generate partial charges
+	\item Need to assign atom types
+	\item Need to decide how to assign parameters at the boundary with canonical residues
+	\item No automated workflows for these steps
+	\end{itemize}
+\item Brief history of protein force fields
+\item History of Open Force Field and AshGC charges
+\item Explanation of SMIRKS typing (Fig. 1A)
+\item Rosemary-3.0.0 is a self-consistent force field for small molecules and proteins, including covalently-modified proteins
+\item Summary of fitting protocol (Fig. 1B)
+\item Summary of key results
+\end{itemize}
+
+\section*{Methods}
+
+\begin{itemize}
+\item Description of QM datasets
+	\begin{itemize}
+	\item Capped 1-mer TorsionDrives (Fig. 2A)
+	\item Capped 1-mer and 3-mer optimized geometries
+	\item Capped 4-mer single point energies from PDB survey
+	\item Capped 3-mer TorsionDrives as a QM validation set for proteins
+	\end{itemize}
+\item QM fitting in ForceBalance
+\item Small molecule QM validation
+\item Small molecule condensed phase validation
+\item Vanilla molecular dynamics simulations (Table 1, enumeration of MD simulations and NMR observables for each system)
+\item Estimation of NMR observables from simulations
+	\begin{itemize}
+	\item Fractional helicities
+	\item Scalar couplings
+	\item Residual dipolar couplings
+	\item NOE distances
+	\end{itemize}
+\item SMIRKS types for protein-specific backbone torsions for Null-NMR and Rosemary-3.0.0
+	\begin{itemize}
+	\item General phi and psi
+	\item Linear beta phi and psi
+	\item Branched beta phi and psi
+	\end{itemize}
+\item NMR fitting theory and workflow
+\item Small molecule bond and angle patch from Null-NMR to Rosemary-3.0.0
+\item RBFEs in OpenFE
+\end{itemize}
+
+\subsection*{Supplemental Methods}
+
+\begin{itemize}
+\item SMIRKS types for protein-specific side chain torsions for Specific-QM and Specific-NMR
+\end{itemize}
+
+\section*{Results}
+
+\begin{figure}[t]
+	\centering
+    \includegraphics[width = 8.5 cm]{smirks-typing.pdf}
+    \includegraphics[width = 8.5 cm]{fitting-protocol.pdf}
+	\caption{Protocol diagram and SMIRKS typing}
+	\label{fig:protocol}
+\end{figure}
+
+\subsection*{Comparison of parameter values}
+\begin{itemize}
+\item AshGC charges are less polarized in the backbone than Amber RESP charges (Supp. Fig.)
+\item Projections of QM and MM torsion scans onto phi and psi (Supp. Fig.)
+\end{itemize}
+
+\subsection*{NMR fitting improves stability of $\alpha$ helices}
+\begin{itemize}
+\item Null-QM achieves good performance on QM training targets only when we increase the weight of proteins relative to small molecules (Table 2, objective function values for each QM training target in ForceBalance)
+\item Capped 1-mer torsion scans used for training do not discriminate between QM and NMR fit parameters (Fig. 2B)
+\item Amber ff14SBonlysc (protein-specific sidechains fit to QM but no backbones fit to NMR) also similar to Amber ff14SB on this QM dataset (Supp. Fig)
+\item Null-QM fails to sample $\alpha$ helix for (AAQAA)$_3$ (Fig. 2C) and unfolds the GB3 helix (Fig. 2D and 2E)
+\item NMR fitting improves helicities of (AAQAA)$_3$ (Fig. 2C) and maintaines GB3 structure (Fig. 2D and 2E)
+\item (AAQAA)$_3$ helicity in higher in TIP3P for all force fields (Supp. Fig)
+\item When GB3 stays folded, TIP3P is similar to OPC3 (Supp. Fig)
+\end{itemize}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width = 8.5 cm]{Rosemary-3.0.0-ala-rotamer-1-qm-energy.pdf}
+    \includegraphics[width = 8.5 cm]{training-force-field-qm-mm-rmse.pdf}
+    \includegraphics[width = 17.4 cm]{aaqaa3-nmr-opc3-fraction-helix.pdf}
+    \includegraphics[width = 8.5 cm]{gb3-nmr-scalar-couplings-force-field.pdf}
+    \includegraphics[width = 8.5 cm]{gb3-nmr-residual-dipolar-couplings-force-field.pdf}
+    \caption{Training datasets}
+    \label{fig:training}
+\end{figure}
+
+\subsection*{Rosemary-3.0.0 maintains good performance on small molecule benchmarks}
+\begin{itemize}
+\item Rosemary-3.0.0 is very similar to Sage 2.3.0 on small molecule QM validation dataset (Fig. 3)
+	\begin{itemize}
+	\item Slightly better TFD, RMSD, and angle RMSD
+	\item Slightly worse bond and dihedral RMSD
+	\end{itemize}
+\item Performance on condensed phase benchmarks (waiting on results)
+\end{itemize}
+
+\begin{figure}[t]
+	\centering
+    \includegraphics[width = 17.4 cm]{qm-metrics.pdf}
+	\caption{Small molecule QM validation datasets}
+	\label{fig:small_molecule}
+\end{figure}
+
+\subsection*{Rosemary-3.0.0 models the ensembles of short peptides and folded proteins}
+\begin{itemize}
+\item Good performance on short peptides (Fig. 4B)
+\item For peptides, Amber/CHARMM are better in TIP3P/cTIP3P, OpenFF is better in OPC3 (Supp. Fig.)
+\item Using different Karplus model for $J$ couplings or using different Amber charges for Ala peptides does not change qualitative trends (Supp. Fig.)
+\item Similar performance on BPTI and Ubq, Rosemary is worse than Amber on HEWL (Fig. 4C, 4D, 4E)
+\item For diverse folds, Rosemary is slightly worse than Amber (Fig. 4F)
+\item $\alpha$ helical proteins are not poorly modeled in general (SrR115C in Fig. 4F)
+\item Similar behavior for folded proteins in TIP3P (Supp. Fig.)
+\end{itemize}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width = 8.5 cm]{force-field-qm-mm-rmse.pdf}
+    \includegraphics[width = 8.5 cm]{peptide-nmr-scalar-couplings-force-field.pdf}
+    \includegraphics[width = 5 cm]{folded-nmr-scalar-couplings-target.pdf}
+    \includegraphics[width = 5 cm]{folded-nmr-residual-dipolar-couplings-target.pdf}
+    \includegraphics[width = 7 cm]{folded-nmr-noe-violations-target.pdf}
+    \includegraphics[width = 17.4 cm]{tier3-nmr-noe-violations-target.pdf}
+    \caption{Protein validation datasets}
+    \label{fig:validation}
+\end{figure}
+
+\subsection*{Protein-specific side chains fit to QM do not improve modeling of proteins in solution state}
+\begin{itemize}
+\item (Q: should this be it's own section like it is now? Or should we integrate these points into the relevant sections above?)
+\item Specific-QM achieves better agreement with QM on training datasets (Supp. Table of ForceBalance objective function, Supp. Fig. of TorsionDrive RMSEs)
+\item Specific-NMR has better performance on training datasets (AAQAA)$_3$ and GB3 but worse performance on validation datasets (BPTI, Ubq, HEWL)
+\end{itemize}
+
+\subsection*{Rosemary-3.0.0 achieves competitive performance on protein-ligand RBFEs}
+\begin{itemize}
+\item Rosemary has similar edgewise ECDF and similar RMSE across all targets (Fig. 5)
+\item Some targets better with ff14SB/Sage 2.3.0, other targets better with Rosemary-3.0.0
+\item Water model makes a bigger difference than protein/ligand force field for RBFEs (Supp. Fig.)
+\item ff14SB for protein / Rosemary-3.0.0 for ligand improves performance over Rosemary-3.0.0 for protein and ligand for TYK2, but no difference for thrombin. Suggests loss of protein structure is limiting factor for TYK2 but not thrombin (Supp. Fig.)
+\end{itemize}
+
+\begin{figure}[t]
+	\centering
+    \includegraphics[width = 17.4 cm]{rbfe-dddg-histogram.png}
+    \includegraphics[width = 17.4 cm]{rbfe-dddg-target.png}
+	\caption{Protein testing datasets}
+	\label{fig:testing}
+\end{figure}
+
+\section*{Discussion}
+
+\begin{itemize}
+\item Lack of protein-specific side chains in Rosemary-3.0.0
+	\begin{itemize}
+	\item Specific model better on QM and training proteins but not validation proteins
+	\item Usually one TorsionDrive per SMIRKS type, so likely not enough diversity to fit a transferable parameter
+	\end{itemize}
+\item Parent force field is Sage 2.1.0, future work will merge with Sage 2.3.0 Lennard-Jones parameters and SMIRKS types
+\item Impact of water model
+\item SMIRKS typing facilitates modeling amino acids with covalent modifications
+\end{itemize}
+
+\section*{Conclusion}
+
+\begin{itemize}
+\item Rosemary-3.0.0 can capture both protein NMR observables and small molecule liquid properties with a single parameter set
+\item We demonstrate here that Rosemary-3.0.0 has comparable performance at modeling native structure of folded proteins
+\item Good performance on RBFEs suggests protein and small molecule parameters mix nicely
+\end{itemize}
+
+\section*{Author Contributions}
+
+ 
+
+\section*{Acknowledgments}
+
+
+
+% Uncomment if using bibtex (default)
+\bibliography{sample}
+
+% Uncomment if using biblatex
+% \printbibliography
+
+\section*{Supplementary Material}
+
+An online supplement to this article can be found by visiting BJ Online at \url{http://www.biophysj.org}.
+
+\end{document}

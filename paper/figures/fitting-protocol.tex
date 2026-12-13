@@ -1,0 +1,78 @@
+\documentclass[8pt]{article}
+\usepackage[T1]{fontenc} % font encoding for non-English characters
+\usepackage[margin = 0 in, paperwidth = 8.5 cm, paperheight = 17 cm]{geometry} % margins
+\usepackage{graphicx} % figures
+\usepackage[utf8]{inputenc} % input encoding for unicode characters
+\usepackage{sansmathfonts} % sans serif math fonts
+\usepackage{tikz} % image positioning
+\usepackage{xcolor} % colors
+
+% Tableau 10 color palette
+\definecolor{tab10_red}{RGB}{214, 39, 40}
+\colorlet{red}{tab10_red}
+\definecolor{tab10_blue}{RGB}{31, 119, 180}
+\colorlet{blue}{tab10_blue}
+\definecolor{tab10_green}{RGB}{44, 160, 44}
+\colorlet{green}{tab10_green}
+\definecolor{tab10_orange}{RGB}{255, 127, 14}
+\colorlet{orange}{tab10_orange}
+\definecolor{tab10_pink}{RGB}{227, 119, 194}
+\colorlet{pink}{tab10_pink}
+\definecolor{tab10_cyan}{RGB}{23, 190, 207}
+\colorlet{cyan}{tab10_cyan}
+\definecolor{tab10_olive}{RGB}{188, 189, 34}
+\definecolor{seaborn_bright_yellow}{RGB}{255, 196, 0}
+\colorlet{yellow}{seaborn_bright_yellow}
+\definecolor{tab10_purple}{RGB}{148, 103, 189}
+\colorlet{purple}{tab10_purple}
+\definecolor{tab10_brown}{RGB}{140, 86, 75}
+\colorlet{brown}{tab10_brown}
+
+% other options
+    \usetikzlibrary{shapes.geometric, arrows.meta, math, positioning}
+    \renewcommand{\familydefault}{\sfdefault}
+    \renewcommand{\footnoterule}{}
+    \let\thefootnote\relax
+	\setlength{\parindent}{0pt}
+    \pagenumbering{gobble}
+
+\begin{document}
+
+\tikzstyle{parallelogram}=[trapezium, trapezium stretches body, trapezium left angle=60, trapezium right angle=120, minimum width=0.3 \linewidth, minimum height=0.1875 \linewidth, text centered, align=center, draw=black]
+\tikzstyle{oval}=[ellipse, minimum width=0.25 \linewidth, minimum height=0.1875 \linewidth, text centered, align=center, draw=black]
+\tikzstyle{box}=[rectangle, minimum width=0.25 \linewidth, minimum height=0.1875 \linewidth, text centered, align=center, draw=black]
+\tikzstyle{arrow}=[ultra thick, -{Stealth[scale=1]}]
+{\centering \begin{tikzpicture}[node distance = 0.06 \linewidth, inner sep = 0]
+	\node (initial) [oval] {Initial FF\\\textbf{\textcolor{brown}{Sage-2.1.0}}\\\textbf{\textcolor{brown}{AshGC}}};
+	\node (sage) [parallelogram, left = of initial] {OpenFF\\Sage 2.1.0};
+	\node (charges) [parallelogram, right = of initial] {AshGC\\GNN\\charges};
+	\node (sm_data) [parallelogram, below = of sage] {Small mol.\\QM data};
+	\node (protein_data) [parallelogram, below = of charges] {Protein\\QM data};
+	\node (train) [box, below = of initial] {Train bonds,\\angles,\\\& torsions};
+	\node (null) [oval, below = of train] {\textbf{\textcolor{orange}{Null-QM}}};
+	\node (train_nmr) [box, below = of null] {Train\\backbone\\torsions};
+	\node (nmr_ff) [oval, below = of train_nmr] {\textbf{\textcolor{yellow}{Null-NMR}}};
+	\node (aaqaa3) [parallelogram, left = of nmr_ff, yshift=-0.12375 \linewidth] {NMR data\\(AAQAA)$_3$\\helicities};
+	\node (gb3) [parallelogram, right = of nmr_ff, yshift=-0.12375 \linewidth] {NMR data\\GB3 $^3J$\\couplings};
+	\node (patch) [box, below = of nmr_ff] {Patch small\\mol. bonds\\\& angles};
+	\node (train_nmr_2) [box, below = of patch] {Train\\backbone\\torsions};
+	\node (rosemary) [oval, below = of train_nmr_2] {\textbf{\textcolor{red}{Rosemary}}\\\textbf{\textcolor{red}{3.0.0}}};
+	\draw [arrow] (sage) -- (initial);
+	\draw [arrow] (charges) -- (initial);
+	\draw [arrow] (initial) -- (train);
+	\draw [arrow] (sm_data) -- (sage);
+	\draw [arrow] (sm_data) -- (train);
+	\draw [arrow] (protein_data) -- (train);
+	\draw [arrow] (train) -- (null);
+	\draw [arrow] (aaqaa3) -- (train_nmr);
+	\draw [arrow] (gb3) -- (train_nmr);
+	\draw [arrow] (null) -- (train_nmr);
+	\draw [arrow] (train_nmr) -- (nmr_ff);
+	\draw [arrow] (nmr_ff) -- (patch);
+	\draw [arrow] (patch) -- (train_nmr_2);
+	\draw [arrow] (aaqaa3) -- (train_nmr_2);
+	\draw [arrow] (gb3) -- (train_nmr_2);
+	\draw [arrow] (train_nmr_2) -- (rosemary);
+\end{tikzpicture} \par}
+
+\end{document}

@@ -1,0 +1,87 @@
+\documentclass[8pt]{article}
+\usepackage{chemfig} % chemical structures
+\usepackage[T1]{fontenc} % font encoding for non-English characters
+\usepackage[margin = 0 in, paperwidth = 8.5 cm, paperheight = 17 cm]{geometry} % margins
+\usepackage{graphicx} % figures
+\usepackage[utf8]{inputenc} % input encoding for unicode characters
+\usepackage{sansmathfonts} % sans serif math fonts
+\usepackage{tikz} % image positioning
+\usepackage{xcolor} % colors
+
+% Tableau 10 color palette
+\definecolor{tab10_red}{RGB}{214, 39, 40}
+\colorlet{red}{tab10_red}
+\definecolor{tab10_blue}{RGB}{31, 119, 180}
+\colorlet{blue}{tab10_blue}
+\definecolor{tab10_green}{RGB}{44, 160, 44}
+\colorlet{green}{tab10_green}
+\definecolor{tab10_orange}{RGB}{255, 127, 14}
+\colorlet{orange}{tab10_orange}
+\definecolor{tab10_pink}{RGB}{227, 119, 194}
+\colorlet{pink}{tab10_pink}
+\definecolor{tab10_cyan}{RGB}{23, 190, 207}
+\colorlet{cyan}{tab10_cyan}
+\definecolor{tab10_olive}{RGB}{188, 189, 34}
+\definecolor{seaborn_bright_yellow}{RGB}{255, 196, 0}
+\colorlet{yellow}{seaborn_bright_yellow}
+\definecolor{tab10_purple}{RGB}{148, 103, 189}
+\colorlet{purple}{tab10_purple}
+\definecolor{tab10_brown}{RGB}{140, 86, 75}
+\colorlet{brown}{tab10_brown}
+
+% other options
+    \usetikzlibrary{shapes.geometric, arrows.meta, decorations.pathmorphing, math, positioning}
+    \renewcommand{\familydefault}{\sfdefault}
+    \renewcommand{\footnoterule}{}
+    \let\thefootnote\relax
+	\setlength{\parindent}{0pt}
+    \pagenumbering{gobble}
+
+\definesubmol{wavy_break}{
+	(-[2,0.5,,,decorate, decoration={snake, amplitude=1.2pt, segment length=3pt}])
+	(-[6,0.5,,,decorate, decoration={snake, amplitude=1.2pt, segment length=3pt}])
+}
+
+\colorlet{atom1}{blue}
+\colorlet{atom2}{yellow}
+\colorlet{atom3}{cyan}
+\colorlet{atom4}{red}
+\colorlet{bond}{orange}
+
+\begin{document}
+
+{\centering \begin{tikzpicture}[node distance = 0.06 \linewidth, inner sep = 0]
+	\node (smirks) {\small \texttt{\textcolor{atom1}{[\#7X3:1]}\textcolor{bond}{-}\textcolor{atom2}{[\#6X4:2]}(\textcolor{bond}{-}\textcolor{atom3}{[\#6X4:3]}\textcolor{bond}{-}\textcolor{atom4}{[\#8X2:4]})-[\#6X3]=[\#8X1]}};
+	\node (smirks_label) [below = of smirks] {SMIRKS parameter for an N-C-C-O torsion};
+    \node (canonical) [below = of smirks_label] {
+        \chemfig[atom sep = 20 pt, double bond sep = 3 pt, cram width = 4 pt]{
+            !{wavy_break}-[:30](=[2]O)
+            -[:-30]N(-[6]H)-[:30](-[2]R)-[:-30](=[6]O)
+            -[:30]{\textcolor{atom1}{N}}(-[2]H)-[:-30,,,,bond,line width = 1 pt]{\textcolor{atom2}{C}}(-[6,,,,bond,line width = 1 pt]{\textcolor{atom3}{C}}-[:-30,,,,bond,line width = 1 pt]{\textcolor{atom4}{O}}H)-[:30](=[2]O)
+            -[:-30]N(-[6]H)-[:30](-[2]R)-[:-30](=[6]O)
+            -[:30]N(-[2]H)-[:-30]!{wavy_break}
+        }
+    };
+    \node (canonical_label) [below = of canonical] {Match in the canonical amino acid serine};
+    \node (modified) [below = of canonical_label] {
+        \chemfig[atom sep = 20 pt, double bond sep = 3 pt, cram width = 4 pt]{
+            !{wavy_break}-[:30](=[2]O)
+            -[:-30]N(-[6]H)-[:30](-[2]R)-[:-30](=[6]O)
+            -[:30]{\textcolor{atom1}{N}}(-[2]H)-[:-30,,,,bond,line width = 1 pt]{\textcolor{atom2}{C}}(-[6,,,,bond,line width = 1 pt]{\textcolor{atom3}{C}}-[:-30,,,,bond,line width = 1 pt]{\textcolor{atom4}{O}}-[6]{CH_3})-[:30](=[2]O)
+            -[:-30]N(-[6]H)-[:30](-[2]R)-[:-30](=[6]O)
+            -[:30]N(-[2]H)-[:-30]!{wavy_break}
+        }
+    };
+    \node (modified_label) [below = of modified] {Match in the noncanonical amino acid O-methylserine};
+    \node (small_molecule) [below = of modified_label] {
+        \chemfig[atom sep = 20 pt, double bond sep = 3 pt, cram width = 4 pt]{
+            {\textcolor{atom1}{N}}?[a]?[b]-[:18,,,,bond,line width = 1 pt]{\textcolor{atom2}{C}}(-[:72,,,,bond,line width = 1 pt]{\textcolor{atom3}{C}}-[:12,,,,bond,line width = 1 pt]{\textcolor{atom4}{O}}H)-[:-54](=[0]O)-[:-126]N(-[:-72]H)-[:162]?[a]-[:-162]-[:126]-[:54]?[b]=[:108]O
+        }
+    };
+    \node [below = of small_molecule] {Match in a drug-like small molecule};
+% https://pubchem.ncbi.nlm.nih.gov/compound/3079592
+% IUPAC 3-(hydroxymethyl)-3,6,7,7a-tetrahydro-1H-pyrrolo[1,2-a]imidazole-2,5-dione
+% CHEMBL422448
+\end{tikzpicture} \par}
+
+\end{document}
